@@ -41,7 +41,7 @@ MILVUS_PORT = int(os.getenv("MILVUS_PORT", "19530"))  # 从环境变量获取Mil
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://127.0.0.1:7687")  # 从环境变量获取Neo4j URI，默认为bolt://localhost:7687
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")  # 从环境变量获取Neo4j用户名，默认为neo4j
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "root1234")  # 从环境变量获取Neo4j密码，默认为root1234
-NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "shopping")  # 从环境变量获取Neo4j数据库名，默认为shopping
+NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")  # 从环境变量获取Neo4j数据库名，默认为neo4j
 
 # ── Redis ──
 REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")  # 从环境变量获取Redis连接URL，默认为本地Redis

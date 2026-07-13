@@ -71,15 +71,12 @@ Supervisor 使用 **JSON Mode**（`with_structured_output(..., method="json_mode
 - Python 3.11+
 - Node.js 18+
 - Docker & Docker Compose
-- Neo4j（本地运行，默认 `bolt://localhost:7687`）
 
 ### 1. 启动基础服务
 
 ```bash
-# 启动 MySQL、Milvus（含 etcd + minio）、Redis
-docker-compose up -d mysql milvus redis
-
-# 确保 Neo4j 已在本地运行（bolt://localhost:7687）
+# 启动 MySQL、Milvus（含 etcd + minio）、Redis、Neo4j
+docker-compose up -d
 ```
 
 ### 2. 初始化数据库
@@ -126,9 +123,10 @@ SUPERVISOR_MODEL=qwen-plus
 EMBEDDING_MODEL=text-embedding-v3
 EMBEDDING_API_KEY=your-embedding-api-key
 
-# 数据库连接（默认值适用于本地 Docker 部署）
+# 数据库连接（默认值适用于 Docker 部署）
 MYSQL_HOST=127.0.0.1
 MYSQL_PASSWORD=123456
+NEO4J_URI=bolt://127.0.0.1:7687
 NEO4J_PASSWORD=root1234
 REDIS_URL=redis://127.0.0.1:6379/0
 
