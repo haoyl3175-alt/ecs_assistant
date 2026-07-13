@@ -1,0 +1,36 @@
+# FastAPI
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-dotenv>=1.0.0
+
+# LangChain & LangGraph
+langgraph>=0.2.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+
+# Database
+sqlalchemy>=2.0.0
+pymysql>=1.1.0
+redis[hiredis]>=5.2.0
+neo4j>=5.25.0
+pymilvus>=2.4.0
+
+# Auth
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.2.0
+httpx>=0.28.0
+
+# Embedding & Search
+jieba>=0.42.1
+
+# Middleware
+anyio>=4.6.0
+
+# RAG
+unstructured>=0.16.0
+python-docx>=1.1.0
+
+# RAG - Reranker（可选，安装后可启用语义精排）
+# FlagEmbedding>=1.2.0

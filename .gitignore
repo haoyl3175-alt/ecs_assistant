@@ -1,0 +1,11 @@
+﻿__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+node_modules/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
