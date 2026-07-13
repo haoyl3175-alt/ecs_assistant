@@ -9,8 +9,8 @@ from langchain_core.tools import tool  # 导入 LangChain 的 tool 装饰器，�
 from sqlalchemy import and_, or_  # 导入 SQLAlchemy 的组合条件函数
 from sqlalchemy.orm import joinedload  # 导入 joinedload 用于预加载关联对象
 
-from db.db_table_class import OrderDetail, Postsale, PostsaleReason  # 导入售后相关数据库表模型
 from app.database.engine import get_session  # 导入数据库会话获取函数
+from db.db_table_class import OrderDetail, Postsale, PostsaleReason  # 导入售后相关数据库表模型
 
 
 @tool  # 将函数注册为 LangChain 工具
@@ -93,9 +93,9 @@ def commit_postsale(order_detail_id: str, postsale_type: str, postsale_reason: s
         )
 
         # 判断是否满足7天无忧退换货条件：原因=不喜欢、已签收7天内、金额<100、退换货类型
-        if reason == "不喜欢/不想要了" and detail.order.delivered_time and \  # 条件1：原因是不喜欢/不想要了，且有签收时间
-           datetime.now() - detail.order.delivered_time < timedelta(days=7) and \  # 条件2：签收时间在7天内
-           detail.total_amount < 100 and postsale_type in ["退货", "换货"]:  # 条件3：金额<100，且类型为退货或换货
+        if (reason == "不喜欢/不想要了" and detail.order.delivered_time
+                and datetime.now() - detail.order.delivered_time < timedelta(days=7)
+                and detail.total_amount < 100 and postsale_type in ["退货", "换货"]):
             # 满足条件，自动进入退换货流程
             postsale.postsale_status = "退货中" if postsale_type == "退货" else "换退货"  # 根据类型设置售后状态
             msg = f"满足7天退换货条件，系统将自动为您安排{postsale_type}"  # 返回自动处理提示
