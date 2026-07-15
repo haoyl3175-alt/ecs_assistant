@@ -1,0 +1,25 @@
+C:\Workspace\00_System\Tools\miniconda3\envs\rag_0414\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-07-15 10:55:17,207 [INFO] langchain_openai.chat_models._client_utils: langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+INFO:     Started server process [20228]
+INFO:     Waiting for application startup.
+C:\Users\studyboy\Desktop\PROJECT\ecs_assistant\backend\app\database\milvus_client.py:55: PyMilvusDeprecationWarning: `connections.connect` is an ORM-style PyMilvus API and will be removed in PyMilvus 3.1. Use `MilvusClient` instead.
+  connections.connect(host=MILVUS_HOST, port=MILVUS_PORT)  # 使用配置的主机和端口建立连接
+C:\Users\studyboy\Desktop\PROJECT\ecs_assistant\backend\app\database\milvus_client.py:103: PyMilvusDeprecationWarning: `utility.has_collection` is an ORM-style PyMilvus API and will be removed in PyMilvus 3.1. Use `MilvusClient` instead.
+  if not utility.has_collection(_COLLECTION_NAME):  # 集合不存在
+C:\Users\studyboy\Desktop\PROJECT\ecs_assistant\backend\app\database\milvus_client.py:106: PyMilvusDeprecationWarning: `Collection` is an ORM-style PyMilvus API and will be removed in PyMilvus 3.1. Use `MilvusClient` instead.
+  collection = Collection(_COLLECTION_NAME)  # 获取已有集合对象
+C:\Users\studyboy\Desktop\PROJECT\ecs_assistant\backend\app\database\milvus_client.py:108: PyMilvusDeprecationWarning: `Collection.load` is an ORM-style PyMilvus API and will be removed in PyMilvus 3.1. Use `MilvusClient` instead.
+  collection.load()  # 加载到内存以支持搜索操作
+C:\Users\studyboy\Desktop\PROJECT\ecs_assistant\backend\app\main.py:66: PyMilvusDeprecationWarning: `Collection.num_entities` is an ORM-style PyMilvus API and will be removed in PyMilvus 3.1. Use `MilvusClient` instead.
+  count = collection.num_entities  # 获取集合中的实体数量
+2026-07-15 10:55:21,398 [INFO] app.main: Milvus FAQ 集合已有 18 条记录，跳过索引构建
+2026-07-15 10:55:21,512 [INFO] sync_products: MySQL 读取: 6 个分类, 12 个商品
+2026-07-15 10:55:21,636 [INFO] sync_products: Neo4j 写入 6 个分类节点
+2026-07-15 10:55:21,808 [INFO] sync_products: Neo4j 写入 12 个商品节点及 BELONG 关系
+2026-07-15 10:55:21,836 [INFO] sync_products: Neo4j 同步完成，孤儿节点已清理
+2026-07-15 10:55:21,837 [INFO] app.main: Neo4j 商品同步完成: 12 个商品
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('0.0.0.0', 8000): 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { sendMessageApi, streamMessageApi } from '../api/chat'
+import { streamMessageApi } from '../api/chat'
 import { useAuthStore } from './auth'
 
 export interface ChatMessage {
