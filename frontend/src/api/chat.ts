@@ -1,6 +1,6 @@
 import client from './client'
 
-export async function sendMessageApi(message: string, history: { role: string; content: string }[], token: string) {
+export async function sendMessageApi(message: string, history: { role: string; content: string }[]) {
   const res = await client.post('/v1/chat', { message, history })
   return res.data
 }
@@ -14,7 +14,9 @@ export async function* streamMessageApi(
   const timeout = setTimeout(() => controller.abort(), 300000)
 
   try {
-    const baseUrl = import.meta.env.DEV ? 'http://localhost:8000' : ''
+    const apiHost = import.meta.env.VITE_API_HOST || 'localhost'
+    const apiPort = import.meta.env.VITE_API_PORT || '8001'
+    const baseUrl = import.meta.env.DEV ? `http://${apiHost}:${apiPort}` : ''
     const res = await fetch(`${baseUrl}/api/v1/chat/stream`, {
       method: 'POST',
       headers: {
